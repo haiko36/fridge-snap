@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4d2b">
+<title>Fridge Snap</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Camera screen -->
+<section id="camScreen" class="screen on">
+  <video id="video" playsinline muted autoplay></video>
+  <canvas id="canvas" hidden></canvas>
+  <img id="frozen" alt="" hidden>
+  <div class="camTop">
+    <h1>Fridge Snap</h1>
+    <button id="keyBtn" class="iconBtn" aria-label="Settings">Key</button>
+  </div>
+  <p id="camMsg" class="camMsg">Starting camera…</p>
+  <div class="camBottom">
+    <button id="listBtn" class="pill ghostLight" hidden>My list</button>
+    <button id="shutter" class="shutter" aria-label="Take photo" disabled></button>
+    <button id="flipBtn" class="pill ghostLight" aria-label="Switch camera">Flip</button>
+  </div>
+  <div id="busy" class="busy" hidden><div class="spin"></div><p id="busyText">Looking for ingredients…</p></div>
+</section>
+
+<!-- Results screen -->
+<section id="resScreen" class="screen">
+  <header class="bar">
+    <button id="backBtn" class="pill" aria-label="Back to camera">Camera</button>
+    <h2>Your ingredients</h2>
+  </header>
+  <main class="body">
+    <img id="thumb" class="thumb" alt="Your photo" hidden>
+    <p id="resNote" class="note"></p>
+    <div id="chips" class="chips"></div>
+    <form id="addForm" class="add">
+      <input id="addInput" type="text" placeholder="Add an item, e.g. eggs" autocomplete="off" aria-label="Add an ingredient">
+      <button class="pill" type="submit">Add</button>
+    </form>
+    <button id="moreBtn" class="pill wide">Snap another photo and add to list</button>
+
+    <div class="opts">
+      <label class="check"><input type="checkbox" id="staples" checked> I have pantry basics (oil, salt, pepper, flour…)</label>
+      <label>Diet
+        <select id="diet"><option>Any</option><option>Vegetarian</option><option>Vegan</option><option>Gluten-free</option><option>Dairy-free</option><option>Low-carb</option></select>
+      </label>
+      <label>Time
+        <select id="time"><option>Any time</option><option>Under 20 min</option><option>Under 40 min</option></select>
+      </label>
+    </div>
+    <button id="recipeBtn" class="pill primary wide">Suggest recipes</button>
+    <p id="resMsg" class="msg" role="status" hidden></p>
+
+    <h2 id="recHead" class="recHead" hidden>Recipes</h2>
+    <div id="recipes" class="recipes"></div>
+    <p class="fine">Ingredients and recipes come from Claude and can be wrong. Check the list and anything you're allergic to before cooking.</p>
+  </main>
+</section>
+
+<!-- Key sheet -->
+<div id="sheet" class="sheet" hidden>
+  <form id="keyForm" class="sheetBox">
+    <h2>Your Claude API key</h2>
+    <p>The app sends each photo to Claude using your own key. The key is saved only on this phone.</p>
+    <p>Get one at <b>platform.claude.com</b> → API keys. Usage is billed to that account, separately from a claude.ai plan — roughly a few cents per photo.</p>
+    <input id="keyInput" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="API key">
+    <p id="keyMsg" class="msg" hidden></p>
+    <div class="row">
+      <button type="button" id="keyCancel" class="pill">Cancel</button>
+      <button type="submit" class="pill primary">Save</button>
+    </div>
+    <button type="button" id="keyForget" class="link">Remove key from this phone</button>
+  </form>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
